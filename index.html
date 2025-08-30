@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HomeLink - Real Estate Platform</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f8fafc;
+      color: #333;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    h1,h2,h3 { font-weight: 600; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #2c3e50, #3498db);
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    header h1 { font-size: 2.5rem; }
+    header p { font-size: 1.1rem; margin-top: 0.5rem; }
+
+    /* Nav */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      padding: 0.7rem 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo { font-weight: 700; font-size: 1.4rem; color: #2c3e50; }
+    nav ul { list-style: none; display: flex; gap: 1rem; }
+    nav ul li a {
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+    nav ul li a:hover {
+      background: #3498db;
+      color: white;
+    }
+    nav ul li a.active {
+      background: #2980b9;
+      color: white;
+    }
+
+    /* Buttons */
+    button, .btn {
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 6px;
+      background: #3498db;
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+    button:hover { background: #2980b9; }
+
+    /* Container */
+    .container { max-width: 1200px; margin: auto; padding: 1.5rem; }
+
+    /* Forms */
+    form {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      max-width: 450px;
+      margin: 2rem auto;
+    }
+    form h2 { text-align: center; margin-bottom: 1rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    label { display: block; font-weight: 500; margin-bottom: 0.4rem; }
+    input, textarea, select {
+      width: 100%;
+      padding: 0.7rem;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    .link { display: block; text-align: right; margin-top: 0.5rem; font-size: 0.9rem; color: #3498db; cursor: pointer; }
+
+    /* Properties */
+    .properties {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .property-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .property-card:hover { transform: translateY(-4px); }
+    .property-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .property-info { padding: 1rem; }
+    .property-info h3 { margin-bottom: 0.3rem; }
+    .price { font-weight: bold; color: #3498db; font-size: 1.2rem; }
+    .actions { margin-top: 1rem; display: flex; gap: 0.5rem; }
+
+    /* Dashboard */
+    .dashboard {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .sidebar {
+      background: white;
+      padding: 1rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .sidebar h3 { margin-bottom: 0.5rem; }
+    .sidebar ul { list-style: none; margin-top: 1rem; }
+    .sidebar li { margin: 0.7rem 0; }
+    .sidebar a {
+      display: block;
+      padding: 0.5rem;
+      border-radius: 6px;
+      color: #333;
+      transition: 0.3s;
+    }
+    .sidebar a:hover, .sidebar a.active {
+      background: #3498db;
+      color: white;
+    }
+    .main-content {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    @media (max-width: 768px) {
+      nav { flex-direction: column; }
+      nav ul { flex-wrap: wrap; justify-content: center; }
+      .dashboard { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🏡 HomeLink</h1>
+    <p>Connecting tenants with trusted agents & landlords</p>
+  </header>
+
+  <nav>
+    <div class="logo">HomeLink</div>
+    <ul id="navLinks">
+      <li><a href="#" onclick="showPage('home')">Home</a></li>
+      <li><a href="#" onclick="showPage('listings')">Properties</a></li>
+      <li id="dashboardLink" style="display:none;"><a href="#" onclick="showPage('dashboard')">Dashboard</a></li>
+      <li id="loginLink"><a href="#" onclick="showPage('login')">Login</a></li>
+      <li id="registerLink"><a href="#" onclick="showPage('register')">Register</a></li>
+      <li id="logoutLink" style="display:none;"><a href="#" onclick="logout()">Logout</a></li>
+    </ul>
+  </nav>
+
+  <div class="container" id="app"></div>
+
+  <script>
+    if (!localStorage.users) localStorage.users = JSON.stringify([]);
+    if (!localStorage.properties) localStorage.properties = JSON.stringify([]);
+
+    let currentUser = null;
+
+    function loadUser() {
+      const saved = localStorage.loggedInUser;
+      if (saved) {
+        currentUser = JSON.parse(saved);
+        updateNav();
+      }
+    }
+
+    function updateNav(activePage) {
+      document.getElementById("loginLink").style.display = currentUser ? "none" : "list-item";
+      document.getElementById("registerLink").style.display = currentUser ? "none" : "list-item";
+      document.getElementById("logoutLink").style.display = currentUser ? "list-item" : "none";
+      document.getElementById("dashboardLink").style.display = currentUser ? "list-item" : "none";
+
+      const links = document.querySelectorAll("nav ul li a");
+      links.forEach(l => l.classList.remove("active"));
+      if (activePage) {
+        const activeLink = [...links].find(l => l.textContent.toLowerCase() === activePage);
+        if (activeLink) activeLink.classList.add("active");
+      }
+    }
+
+    function showPage(page) {
+      const app = document.getElementById("app");
+      let html = "";
+
+      if (page === "home") {
+        html = `<section><h2>Find Your Perfect Home</h2><p>Browse thousands of listings and connect directly with landlords or agents.</p><div class="properties" id="propertyList"></div></section>`;
+      } else if (page === "login") {
+        html = `
+          <form onsubmit="login(event)">
+            <h2>Login</h2>
+            <div class="form-group"><label>Email</label><input type="email" id="loginEmail" required/></div>
+            <div class="form-group"><label>Password</label><input type="password" id="loginPassword" required/></div>
+            <button type="submit">Login</button>
+            <span class="link" onclick="showPage('forgot')">Forgot Password?</span>
+          </form>`;
+      } else if (page === "register") {
+        html = `
+          <form onsubmit="register(event)">
+            <h2>Register</h2>
+            <div class="form-group"><label>Name</label><input type="text" id="name" required/></div>
+            <div class="form-group"><label>Email</label><input type="email" id="email" required/></div>
+            <div class="form-group"><label>Password</label><input type="password" id="password" required/></div>
+            <div class="form-group"><label>Role</label><select id="role"><option value="tenant">Tenant</option><option value="agent">Agent</option></select></div>
+            <button type="submit">Create Account</button>
+          </form>`;
+      } else if (page === "forgot") {
+        html = `
+          <form onsubmit="resetPassword(event)">
+            <h2>Reset Password</h2>
+            <div class="form-group"><label>Email</label><input type="email" id="resetEmail" required/></div>
+            <div class="form-group"><label>New Password</label><input type="password" id="newPassword" required/></div>
+            <button type="submit">Reset</button>
+          </form>`;
+      } else if (page === "dashboard") {
+        if (!currentUser) return showPage("login");
+        html = `
+          <div class="dashboard">
+            <div class="sidebar">
+              <h3>👋 Hello ${currentUser.name}</h3>
+              <ul>
+                <li><a href="#" class="active" onclick="loadDashboardContent('profile')">Profile</a></li>
+                ${currentUser.role === "agent" ? `<li><a href="#" onclick="loadDashboardContent('addProperty')">Add Property</a></li>` : ""}
+              </ul>
+            </div>
+            <div class="main-content" id="dashboardContent"></div>
+          </div>`;
+      } else if (page === "listings") {
+        html = `<h2>Available Properties</h2><div class="properties" id="propertyList"></div>`;
+      }
+
+      app.innerHTML = html;
+      updateNav(page);
+      if (page === "home" || page === "listings") displayProperties();
+      if (page === "dashboard") loadDashboardContent("profile");
+    }
+
+    function register(e) {
+      e.preventDefault();
+      const users = JSON.parse(localStorage.users);
+      const user = {
+        id: Date.now(),
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value,
+        role: document.getElementById("role").value,
+      };
+      if (users.find(u => u.email === user.email)) return alert("Email exists!");
+      users.push(user);
+      localStorage.users = JSON.stringify(users);
+      alert("Registered!");
+      showPage("login");
+    }
+
+    function login(e) {
+      e.preventDefault();
+      const users = JSON.parse(localStorage.users);
+      const email = document.getElementById("loginEmail").value;
+      const pw = document.getElementById("loginPassword").value;
+      const user = users.find(u => u.email === email && u.password === pw);
+      if (!user) return alert("Invalid credentials");
+      currentUser = user;
+      localStorage.loggedInUser = JSON.stringify(user);
+      updateNav();
+      showPage("dashboard");
+    }
+
+    function logout() {
+      currentUser = null;
+      localStorage.removeItem("loggedInUser");
+      updateNav();
+      showPage("home");
+    }
+
+    function resetPassword(e) {
+      e.preventDefault();
+      const users = JSON.parse(localStorage.users);
+      const email = document.getElementById("resetEmail").value;
+      const newPw = document.getElementById("newPassword").value;
+      const user = users.find(u => u.email === email);
+      if (!user) return alert("No account found with this email");
+      user.password = newPw;
+      localStorage.users = JSON.stringify(users);
+      alert("Password reset successfully!");
+      showPage("login");
+    }
+
+    function displayProperties() {
+      const list = document.getElementById("propertyList");
+      if (!list) return;
+      const props = JSON.parse(localStorage.properties);
+      list.innerHTML = props.map(p => `
+        <div class="property-card">
+          <img src="${p.image}" alt="">
+          <div class="property-info">
+            <h3>${p.title}</h3>
+            <p>${p.location}</p>
+            <p class="price">₦${p.price}</p>
+            <div class="actions"><button>View</button></div>
+          </div>
+        </div>`).join("");
+    }
+
+    function loadDashboardContent(section) {
+      const content = document.getElementById("dashboardContent");
+      if (section === "profile") {
+        content.innerHTML = `
+          <h2>My Profile</h2>
+          <p><b>Name:</b> ${currentUser.name}</p>
+          <p><b>Email:</b> ${currentUser.email}</p>
+          <p><b>Role:</b> ${currentUser.role}</p>`;
+      } else if (section === "addProperty") {
+        content.innerHTML = `
+          <h2>Add Property</h2>
+          <form onsubmit="addProperty(event)">
+            <div class="form-group"><label>Title</label><input id="pTitle" required></div>
+            <div class="form-group"><label>Location</label><input id="pLocation" required></div>
+            <div class="form-group"><label>Price</label><input id="pPrice" required></div>
+            <div class="form-group"><label>Image URL</label><input id="pImage" required></div>
+            <button type="submit">Add</button>
+          </form>`;
+      }
+    }
+
+    function addProperty(e) {
+      e.preventDefault();
+      const props = JSON.parse(localStorage.properties);
+      props.push({
+        id: Date.now(),
+        title: document.getElementById("pTitle").value,
+        location: document.getElementById("pLocation").value,
+        price: document.getElementById("pPrice").value,
+        image: document.getElementById("pImage").value,
+        agentId: currentUser.id,
+      });
+      localStorage.properties = JSON.stringify(props);
+      alert("Property added!");
+      showPage("listings");
+    }
+
+    window.onload = () => { loadUser(); showPage("home"); };
+  </script>
+</body>
+</html>
